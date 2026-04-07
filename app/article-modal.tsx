@@ -6,25 +6,38 @@ import { addArticle } from '../src/database/queries';
 
 export default function ArticleModalScreen() {
   const theme = useTheme();
-  
+
   const [name, setName] = useState('');
   const [cost, setCost] = useState('');
   const [price, setPrice] = useState('');
-  
+
   const [loading, setLoading] = useState(false);
   const [errorVisible, setErrorVisible] = useState(false);
   const [errorMessage, setErrorMessage] = useState('');
 
   const handleSave = async () => {
-    if (!name.trim() || !cost || isNaN(Number(cost)) || !price || isNaN(Number(price))) {
-      setErrorMessage('Todos los campos son obligatorios y los montos deben ser válidos.');
+    const parsedCost = parseFloat(cost.replace(',', '.'));
+    const parsedPrice = parseFloat(price.replace(',', '.'));
+
+    if (!name.trim()) {
+      setErrorMessage('El nombre del artículo es obligatorio.');
       setErrorVisible(true);
       return;
     }
-    
+    if (isNaN(parsedCost) || parsedCost <= 0) {
+      setErrorMessage('El costo debe ser un número mayor a 0.');
+      setErrorVisible(true);
+      return;
+    }
+    if (isNaN(parsedPrice) || parsedPrice <= 0) {
+      setErrorMessage('El precio de venta debe ser un número mayor a 0.');
+      setErrorVisible(true);
+      return;
+    }
+
     setLoading(true);
     try {
-      await addArticle(name.trim(), Number(cost), Number(price));
+      await addArticle(name.trim(), parsedCost, parsedPrice);
       router.back();
     } catch (e) {
       console.error(e);
@@ -74,9 +87,9 @@ export default function ArticleModalScreen() {
           />
         </View>
 
-        <Button 
-          mode="contained" 
-          onPress={handleSave} 
+        <Button
+          mode="contained"
+          onPress={handleSave}
           loading={loading}
           disabled={loading}
           style={styles.button}

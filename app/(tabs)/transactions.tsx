@@ -29,7 +29,7 @@ export default function TransactionsScreen() {
   };
 
   const getTypeDesc = (type: string) => {
-    switch(type) {
+    switch (type) {
       case 'income': return { name: 'Ingreso', icon: 'arrow-down-circle', color: '#2e7d32' };
       case 'expense': return { name: 'Gasto', icon: 'arrow-up-circle', color: '#c62828' };
       case 'sale': return { name: 'Venta a Crédito', icon: 'cart-check', color: '#1976d2' };
@@ -40,11 +40,16 @@ export default function TransactionsScreen() {
 
   const renderItem = ({ item }: { item: Transaction }) => {
     const info = getTypeDesc(item.type);
+    const dateStr = new Date(item.date).toLocaleString('es-ES', {
+      day: '2-digit', month: 'short', year: 'numeric',
+      hour: '2-digit', minute: '2-digit',
+    });
     return (
       <List.Item
         title={info.name}
         titleStyle={{ fontWeight: 'bold' }}
-        description={item.description || new Date(item.date).toLocaleString()}
+        description={`${item.description ? item.description + '\n' : ''}${dateStr}`}
+        descriptionNumberOfLines={2}
         left={props => <List.Icon {...props} icon={info.icon} color={info.color} />}
         right={props => (
           <View style={{ justifyContent: 'center' }}>

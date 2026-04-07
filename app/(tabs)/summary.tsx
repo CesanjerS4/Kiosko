@@ -46,7 +46,7 @@ export default function SummaryScreen() {
 
       <ScrollView contentContainerStyle={styles.scroll}>
         <Text variant="titleLarge" style={styles.sectionTitle}>Métricas del Mes</Text>
-        
+
         <Surface style={[styles.profitCard, { backgroundColor: '#2e7d32' }]} elevation={4}>
           <Text style={styles.profitLabel}>Ganancia Neta (Ventas - Costos)</Text>
           <Text style={styles.profitValue}>${stats.profit.toFixed(2)}</Text>
@@ -55,24 +55,24 @@ export default function SummaryScreen() {
         <View style={styles.row}>
           <Card style={[styles.halfCard, { backgroundColor: '#e8f5e9' }]}>
             <Card.Content>
-              <Text variant="labelMedium" style={{color: '#2e7d32', fontWeight: 'bold'}}>INGRESOS</Text>
-              <Text variant="headlineSmall" style={{color: '#2e7d32', marginTop: 4}}>${stats.incomes.toFixed(2)}</Text>
+              <Text variant="labelMedium" style={{ color: '#2e7d32', fontWeight: 'bold' }}>INGRESOS</Text>
+              <Text variant="headlineSmall" style={{ color: '#2e7d32', marginTop: 4 }}>${stats.incomes.toFixed(2)}</Text>
             </Card.Content>
           </Card>
           <Card style={[styles.halfCard, { backgroundColor: '#ffebee' }]}>
             <Card.Content>
-              <Text variant="labelMedium" style={{color: '#c62828', fontWeight: 'bold'}}>GASTOS</Text>
-              <Text variant="headlineSmall" style={{color: '#c62828', marginTop: 4}}>${stats.expenses.toFixed(2)}</Text>
+              <Text variant="labelMedium" style={{ color: '#c62828', fontWeight: 'bold' }}>GASTOS</Text>
+              <Text variant="headlineSmall" style={{ color: '#c62828', marginTop: 4 }}>${stats.expenses.toFixed(2)}</Text>
             </Card.Content>
           </Card>
         </View>
 
         <Surface style={styles.infoCard} elevation={2}>
-            <Text variant="titleMedium" style={{fontWeight: 'bold', marginBottom: 8}}>Balance Total en Caja</Text>
-            <Text variant="bodyMedium" style={{color: '#555', marginBottom: 12}}>Corresponde al dinero neto producto de Ingresos y ventas, descontando Gastos y pagos de deudas de transacciones.</Text>
-            <Text variant="displaySmall" style={{color: stats.balanceMes >= 0 ? '#1976d2' : '#d32f2f', fontWeight: 'bold'}}>
-                ${stats.balanceMes.toFixed(2)}
-            </Text>
+          <Text variant="titleMedium" style={{ fontWeight: 'bold', marginBottom: 8 }}>Balance Real en Caja</Text>
+          <Text variant="bodyMedium" style={{ color: '#555', marginBottom: 12 }}>Dinero real recibido este mes: Ingresos directos + Abonos cobrados a clientes, descontando Gastos.</Text>
+          <Text variant="displaySmall" style={{ color: stats.balanceMes >= 0 ? '#1976d2' : '#d32f2f', fontWeight: 'bold' }}>
+            ${stats.balanceMes.toFixed(2)}
+          </Text>
         </Surface>
 
       </ScrollView>
